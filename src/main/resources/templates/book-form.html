@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Book</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h1>Library Management System</h1>
+
+    <h2 th:text="${book.id == null ? 'Add New Book' : 'Edit Book'}">
+        Add New Book
+    </h2>
+
+    <form th:action="@{/books/save}"
+          th:object="${book}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Book Title</label>
+        <input type="text"
+               th:field="*{title}"
+               placeholder="Enter book title"
+               required>
+
+        <label>Author</label>
+        <input type="text"
+               th:field="*{author}"
+               placeholder="Enter author name"
+               required>
+
+        <label>Category</label>
+        <input type="text"
+               th:field="*{category}"
+               placeholder="Enter book category"
+               required>
+
+        <label>Quantity</label>
+        <input type="number"
+               th:field="*{quantity}"
+               min="0"
+               placeholder="Enter quantity"
+               required>
+
+        <button type="submit">Save Book</button>
+
+        <a th:href="@{/books}" class="back-btn">
+            Back to Book List
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

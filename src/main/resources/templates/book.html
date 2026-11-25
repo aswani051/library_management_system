@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management System</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Library Management System</h1>
+
+
+
+    <a th:href="@{/books/new}" class="add-btn">
+        + Add New Book
+    </a>
+
+    <h2>Book List</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Book Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="book : ${books}">
+
+            <td th:text="${book.id}"></td>
+            <td th:text="${book.title}"></td>
+            <td th:text="${book.author}"></td>
+            <td th:text="${book.category}"></td>
+            <td th:text="${book.quantity}"></td>
+
+            <td>
+                <a th:href="@{/books/edit/{id}(id=${book.id})}"
+                   class="edit-btn">Edit</a>
+
+                <a th:href="@{/books/delete/{id}(id=${book.id})}"
+                   class="delete-btn"
+                   onclick="return confirm('Are you sure you want to delete this book?')">
+                    Delete
+                </a>
+            </td>
+
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(books)}">
+            <td colspan="6">No books available.</td>
+        </tr>
+
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>
